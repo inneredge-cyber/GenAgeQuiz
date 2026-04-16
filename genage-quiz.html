@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cellulaire Leeftijdstest — GenAge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ── Reset & Base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue:       #3B76D6;
+      --blue-dark:  #2558B0;
+      --blue-light: #EBF1FC;
+      --navy:       #1A2F5A;
+      --body:       #374151;
+      --muted:      #6B7280;
+      --border:     #E5E7EB;
+      --bg:         #F8FAFF;
+      --white:      #FFFFFF;
+      --green:      #16A34A;
+      --amber:      #D97706;
+      --red:        #DC2626;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--body);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    /* ── Utility ── */
+    .hidden { display: none !important; }
+
+    /* ── Nav ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      z-index: 100;
+      padding: 0 24px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .logo-icon {
+      width: 36px;
+      height: 36px;
+    }
+
+    .logo-text {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--navy);
+    }
+
+    /* ── Section Wrapper ── */
+    .section {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 96px 24px 48px;
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: 20px;
+      box-shadow: 0 4px 24px rgba(59,118,214,0.08), 0 1px 4px rgba(0,0,0,0.06);
+      padding: 48px 40px;
+      width: 100%;
+      max-width: 620px;
+    }
+
+    /* ── SECTION 1: Landing Hero ── */
+    #section-landing {
+      background: linear-gradient(160deg, #EBF1FC 0%, #F8FAFF 60%, #ffffff 100%);
+    }
+
+    .hero-eyebrow {
+      display: inline-block;
+      background: var(--blue-light);
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 100px;
+      margin-bottom: 24px;
+    }
+
+    .hero-headline {
+      font-size: clamp(26px, 5vw, 40px);
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.2;
+      margin-bottom: 20px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-headline em {
+      font-style: normal;
+      color: var(--blue);
+    }
+
+    .hero-sub {
+      font-size: 16px;
+      color: var(--muted);
+      margin-bottom: 36px;
+      line-height: 1.7;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--blue);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 600;
+      padding: 16px 32px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+      box-shadow: 0 4px 16px rgba(59,118,214,0.3);
+      width: 100%;
+      justify-content: center;
+    }
+
+    .btn-primary:hover {
+      background: var(--blue-dark);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(59,118,214,0.35);
+    }
+
+    .btn-primary:active { transform: translateY(0); }
+
+    .trust-row {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .trust-item svg { color: var(--blue); flex-shrink: 0; }
+
+    .hero-divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 32px 0;
+    }
+
+    .hero-fact {
+      background: var(--blue-light);
+      border-left: 3px solid var(--blue);
+      border-radius: 8px;
+      padding: 14px 16px;
+      font-size: 14px;
+      color: var(--navy);
+      line-height: 1.6;
+    }
+
+    .hero-fact strong { color: var(--blue); }
+
+    /* ── SECTION 2: Quiz ── */
+    #section-quiz { background: var(--bg); }
+
+    .progress-wrapper {
+      margin-bottom: 32px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .progress-bar-track {
+      height: 6px;
+      background: var(--border);
+      border-radius: 100px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--blue), #5B9BF8);
+      border-radius: 100px;
+      transition: width 0.4s ease;
+    }
+
+    .question-label {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 12px;
+    }
+
+    .question-text {
+      font-size: clamp(18px, 3vw, 22px);
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.35;
+      margin-bottom: 28px;
+      letter-spacing: -0.01em;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .option-btn {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--white);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 18px;
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 0.2s, background 0.2s, transform 0.15s;
+      width: 100%;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .option-btn:hover {
+      border-color: var(--blue);
+      background: var(--blue-light);
+      transform: translateX(2px);
+    }
+
+    .option-btn.selected {
+      border-color: var(--blue);
+      background: var(--blue-light);
+    }
+
+    .option-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      flex-shrink: 0;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .option-btn.selected .option-letter,
+    .option-btn:hover .option-letter {
+      background: var(--blue);
+      color: #fff;
+    }
+
+    .option-text {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--body);
+      line-height: 1.4;
+    }
+
+    .btn-next {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--blue);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 600;
+      padding: 14px 28px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s, opacity 0.2s;
+      opacity: 0;
+      pointer-events: none;
+      width: 100%;
+      justify-content: center;
+      box-shadow: 0 4px 16px rgba(59,118,214,0.25);
+    }
+
+    .btn-next.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .btn-next:hover { background: var(--blue-dark); transform: translateY(-1px); }
+
+    /* Question transition */
+    .question-slide {
+      animation: slideIn 0.35s ease both;
+    }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(20px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+
+    /* ── SECTION 3: Email Capture ── */
+    #section-email { background: var(--bg); }
+
+    .result-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      background: var(--blue-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 24px;
+    }
+
+    .email-headline {
+      font-size: clamp(22px, 4vw, 28px);
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 12px;
+      text-align: center;
+      letter-spacing: -0.02em;
+    }
+
+    .email-sub {
+      font-size: 15px;
+      color: var(--muted);
+      text-align: center;
+      margin-bottom: 32px;
+      line-height: 1.6;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 14px 16px;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      font-size: 15px;
+      font-family: 'Inter', sans-serif;
+      color: var(--navy);
+      background: var(--white);
+      transition: border-color 0.2s;
+      outline: none;
+    }
+
+    .form-input:focus { border-color: var(--blue); }
+
+    .privacy-note {
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 12px;
+    }
+
+    /* ── SECTION 4: Results ── */
+    #section-results { background: var(--bg); }
+
+    .result-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 100px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .badge-green  { background: #DCFCE7; color: var(--green); }
+    .badge-amber  { background: #FEF3C7; color: var(--amber); }
+    .badge-red    { background: #FEE2E2; color: var(--red); }
+
+    .result-headline {
+      font-size: clamp(22px, 4vw, 30px);
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 16px;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+
+    .result-body {
+      font-size: 15px;
+      color: var(--body);
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+
+    .nad-meter {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 28px;
+    }
+
+    .nad-meter-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 10px;
+    }
+
+    .nad-bar-track {
+      height: 10px;
+      background: var(--border);
+      border-radius: 100px;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+
+    .nad-bar-fill {
+      height: 100%;
+      border-radius: 100px;
+      transition: width 1.2s ease;
+    }
+
+    .nad-bar-fill.green  { background: linear-gradient(90deg, #16A34A, #4ADE80); }
+    .nad-bar-fill.amber  { background: linear-gradient(90deg, #D97706, #FCD34D); }
+    .nad-bar-fill.red    { background: linear-gradient(90deg, #DC2626, #F87171); }
+
+    .nad-meter-note {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .result-insights {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .insight-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: var(--blue-light);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 14px;
+      color: var(--navy);
+      line-height: 1.5;
+    }
+
+    .insight-icon { flex-shrink: 0; margin-top: 1px; }
+
+    .result-divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 4px 0 28px;
+    }
+
+    .result-cta-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .btn-cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--blue);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 18px 32px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+      box-shadow: 0 4px 20px rgba(59,118,214,0.3);
+      width: 100%;
+      text-decoration: none;
+    }
+
+    .btn-cta:hover { background: var(--blue-dark); transform: translateY(-1px); }
+
+    .guarantee-note {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 12px;
+    }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center;
+      padding: 32px 24px;
+      font-size: 13px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      background: var(--white);
+    }
+
+    footer a { color: var(--blue); text-decoration: none; }
+
+    /* ── Responsive ── */
+    @media (max-width: 600px) {
+      .card { padding: 32px 24px; }
+      .trust-row { gap: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Navigation ── -->
+  <nav>
+    <a href="https://www.gen-age.nl" class="logo">
+      <!-- Replace the SVG below with your actual logo file if preferred -->
+      <svg class="logo-icon" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- DNA bars icon recreation -->
+        <rect x="4"  y="22" width="5" height="10" rx="2" fill="#3B76D6"/>
+        <rect x="11" y="16" width="5" height="16" rx="2" fill="#3B76D6" opacity="0.8"/>
+        <rect x="18" y="10" width="5" height="22" rx="2" fill="#3B76D6" opacity="0.9"/>
+        <rect x="25" y="4"  width="5" height="28" rx="2" fill="#3B76D6"/>
+        <!-- DNA curve hint -->
+        <path d="M5 18 Q12 10 20 14 Q27 18 32 10" stroke="#7DAEF0" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.6"/>
+      </svg>
+      <span class="logo-text">GENAGE</span>
+    </a>
+  </nav>
+
+  <!-- ══════════════════════════════════════
+       SECTION 1 — LANDING HERO
+  ══════════════════════════════════════ -->
+  <section id="section-landing" class="section">
+    <div class="card">
+      <div class="hero-eyebrow">Gratis Cellulaire Leeftijdstest</div>
+
+      <h1 class="hero-headline">
+        Je traint. Je slaapt.<br/>
+        Je eet goed.<br/>
+        Maar hoe snel verouderen<br/>
+        je cellen <em>écht?</em>
+      </h1>
+
+      <p class="hero-sub">
+        Vanaf je 30e dalen je NAD+-niveaus met gemiddeld 1% per jaar — ongeacht hoe gezond je leeft. Doe de test in 2 minuten en ontdek wat dit voor jou betekent.
+      </p>
+
+      <button class="btn-primary" onclick="startQuiz()">
+        Start de test
+        <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/>
+        </svg>
+      </button>
+
+      <div class="trust-row">
+        <span class="trust-item">
+          <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2"/></svg>
+          2 minuten
+        </span>
+        <span class="trust-item">
+          <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          Gratis
+        </span>
+        <span class="trust-item">
+          <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0112 15a9.065 9.065 0 00-6.23-.693L5 14.5m14.8.8l1.402 1.402c1 1 .03 2.798-1.338 2.798H4.136c-1.368 0-2.338-1.798-1.338-2.798L4 14.5"/></svg>
+          Wetenschappelijk onderbouwd
+        </span>
+      </div>
+
+      <hr class="hero-divider" />
+
+      <div class="hero-fact">
+        <strong>Wist je dit?</strong> Zelfs mensen die sporten, goed eten en voldoende slapen zien hun NAD+-niveaus dalen. Het is geen kwestie van leefstijl — het is biologie.
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       SECTION 2 — QUIZ
+  ══════════════════════════════════════ -->
+  <section id="section-quiz" class="section hidden">
+    <div class="card">
+      <!-- Progress -->
+      <div class="progress-wrapper">
+        <div class="progress-meta">
+          <span id="question-counter">Vraag 1 van 6</span>
+          <span id="progress-pct">0%</span>
+        </div>
+        <div class="progress-bar-track">
+          <div class="progress-bar-fill" id="progress-bar" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Question content (swapped by JS) -->
+      <div id="question-container" class="question-slide">
+        <div class="question-label" id="question-label">Energie</div>
+        <h2 class="question-text" id="question-text"></h2>
+        <div class="options-list" id="options-list"></div>
+        <button class="btn-next" id="btn-next" onclick="nextQuestion()">
+          Volgende vraag
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       SECTION 3 — EMAIL CAPTURE
+  ══════════════════════════════════════ -->
+  <section id="section-email" class="section hidden">
+    <div class="card">
+      <div class="result-icon">
+        <svg width="32" height="32" fill="none" viewBox="0 0 24 24" stroke="#3B76D6" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/>
+        </svg>
+      </div>
+
+      <h2 class="email-headline">Jouw resultaten zijn klaar</h2>
+      <p class="email-sub">
+        Vul je e-mailadres in om je persoonlijke cellulaire profiel te ontvangen — inclusief wat het betekent voor jouw energie, herstel en vitaliteit.
+      </p>
+
+      <div class="form-group">
+        <label class="form-label" for="email-input">Voornaam</label>
+        <input class="form-input" type="text" id="name-input" placeholder="Bijv. Koen" autocomplete="given-name" />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="email-input">E-mailadres</label>
+        <input class="form-input" type="email" id="email-input" placeholder="jouw@email.nl" autocomplete="email" />
+      </div>
+
+      <button class="btn-primary" onclick="showResults()" style="margin-top: 8px;">
+        Bekijk mijn resultaten
+        <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/>
+        </svg>
+      </button>
+
+      <p class="privacy-note">
+        🔒 We sturen nooit spam. Alleen jouw resultaten en wetenschappelijk onderbouwde informatie over NAD+ en veroudering.
+      </p>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       SECTION 4 — RESULTS
+  ══════════════════════════════════════ -->
+  <section id="section-results" class="section hidden">
+    <div class="card" id="result-card">
+      <!-- Dynamically injected by JS -->
+    </div>
+  </section>
+
+  <!-- ── Footer ── -->
+  <footer>
+    © 2025 GenAge · <a href="https://www.gen-age.nl/privacy">Privacybeleid</a> · <a href="https://www.gen-age.nl">gen-age.nl</a>
+  </footer>
+
+
+  <script>
+    /* ════════════════════════════════════
+       QUIZ DATA
+    ════════════════════════════════════ */
+    const questions = [
+      {
+        label: "Energie",
+        text: "Hoe zou je je energieniveau omschrijven op een gemiddelde dag?",
+        options: [
+          "Consistent hoog — ik kom de hele dag goed door",
+          "Goed in de ochtend, maar ik voel een dip in de middag",
+          "Wisselend — ik heb koffie nodig om op gang te komen",
+          "Laag, ik voel me regelmatig vermoeid en uitgeput"
+        ]
+      },
+      {
+        label: "Herstel",
+        text: "Hoe snel herstel je na inspanning of een drukke week?",
+        options: [
+          "Prima — ik ben de volgende dag alweer op volle kracht",
+          "Het duurt een dag of twee, maar dan gaat het goed",
+          "Ik merk dat herstel langer duurt dan een paar jaar geleden",
+          "Ik herstel moeilijk en voel me langdurig vermoeid"
+        ]
+      },
+      {
+        label: "Slaap",
+        text: "Hoe is de kwaliteit van jouw slaap?",
+        options: [
+          "Ik slaap diep en word uitgerust wakker",
+          "Over het algemeen goed, maar niet altijd",
+          "Wisselend — soms slaap ik goed, soms helemaal niet",
+          "Ik slaap slecht of word moe wakker, zelfs na 8 uur"
+        ]
+      },
+      {
+        label: "Focus",
+        text: "Hoe ervaar je jouw mentale scherpte en focus gedurende de dag?",
+        options: [
+          "Scherp en gefocust — ik werk productief en helder",
+          "Goed, maar met momenten waarop ik moeite heb te focussen",
+          "Regelmatig brain fog of concentratieproblemen",
+          "Ik voel me vaak wazig of mentaal traag"
+        ]
+      },
+      {
+        label: "Leefstijl",
+        text: "Hoe zou je jouw huidige levensstijl omschrijven?",
+        options: [
+          "Ik sport regelmatig, eet gezond en sla weinig slaap over",
+          "Ik doe mijn best, maar het kan consistenter",
+          "Druk leven — gezondheid schiet er soms bij in",
+          "Ik wil graag beter voor mezelf zorgen, maar weet niet waar te starten"
+        ]
+      },
+      {
+        label: "Leeftijd",
+        text: "Hoe oud ben je?",
+        options: [
+          "25 – 30 jaar",
+          "31 – 35 jaar",
+          "36 – 40 jaar",
+          "41 jaar of ouder"
+        ]
+      }
+    ];
+
+    const LETTERS = ['A', 'B', 'C', 'D'];
+
+    /* ════════════════════════════════════
+       STATE
+    ════════════════════════════════════ */
+    let currentQ     = 0;
+    let scores       = [];
+    let selectedIdx  = null;
+
+    /* ════════════════════════════════════
+       NAVIGATION
+    ════════════════════════════════════ */
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showSection(id) {
+      ['section-landing','section-quiz','section-email','section-results'].forEach(s => {
+        document.getElementById(s).classList.add('hidden');
+      });
+      document.getElementById(id).classList.remove('hidden');
+      scrollToTop();
+    }
+
+    function startQuiz() {
+      currentQ    = 0;
+      scores      = [];
+      selectedIdx = null;
+      renderQuestion();
+      showSection('section-quiz');
+    }
+
+    /* ════════════════════════════════════
+       QUIZ RENDERING
+    ════════════════════════════════════ */
+    function renderQuestion() {
+      const q   = questions[currentQ];
+      const pct = Math.round((currentQ / questions.length) * 100);
+
+      document.getElementById('question-counter').textContent = `Vraag ${currentQ + 1} van ${questions.length}`;
+      document.getElementById('progress-pct').textContent     = `${pct}%`;
+      document.getElementById('progress-bar').style.width     = `${pct}%`;
+      document.getElementById('question-label').textContent   = q.label;
+      document.getElementById('question-text').textContent    = q.text;
+
+      const container = document.getElementById('question-container');
+      container.classList.remove('question-slide');
+      void container.offsetWidth; // reflow
+      container.classList.add('question-slide');
+
+      const optList = document.getElementById('options-list');
+      optList.innerHTML = '';
+      q.options.forEach((opt, i) => {
+        const btn = document.createElement('button');
+        btn.className   = 'option-btn';
+        btn.innerHTML   = `
+          <span class="option-letter">${LETTERS[i]}</span>
+          <span class="option-text">${opt}</span>
+        `;
+        btn.onclick = () => selectOption(i, btn);
+        optList.appendChild(btn);
+      });
+
+      selectedIdx = null;
+      const nextBtn = document.getElementById('btn-next');
+      nextBtn.classList.remove('visible');
+
+      // Last question gets different label
+      nextBtn.innerHTML = currentQ === questions.length - 1
+        ? `Bekijk mijn resultaten <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>`
+        : `Volgende vraag <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>`;
+    }
+
+    function selectOption(idx, btnEl) {
+      selectedIdx = idx;
+      document.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+      btnEl.classList.add('selected');
+      document.getElementById('btn-next').classList.add('visible');
+    }
+
+    function nextQuestion() {
+      if (selectedIdx === null) return;
+      scores.push(selectedIdx); // 0=best, 3=worst
+
+      if (currentQ < questions.length - 1) {
+        currentQ++;
+        renderQuestion();
+      } else {
+        showSection('section-email');
+      }
+    }
+
+    /* ════════════════════════════════════
+       RESULTS
+    ════════════════════════════════════ */
+    function getProfile() {
+      const total = scores.reduce((a, b) => a + b, 0);
+      if (total <= 6)  return 'A';
+      if (total <= 12) return 'B';
+      return 'C';
+    }
+
+    const profiles = {
+      A: {
+        badge:     'badge-green',
+        badgeText: '✓ Sterk Fundament',
+        headline:  'Je doet veel goed — maar je cellen verouderen stiekem toch',
+        body:      'Jouw leefstijl is een sterke basis. Maar zelfs bij mensen die sporten, goed slapen en gezond eten, dalen NAD+-niveaus iedere dag een klein beetje. Vanaf je 30e verloopt dat proces sneller dan je denkt. De mensen die nú actie ondernemen, blijven in een andere categorie dan degenen die wachten tot ze klachten voelen.',
+        barWidth:  '72%',
+        barClass:  'green',
+        barNote:   'Jouw geschatte NAD+-niveau: relatief goed, maar al aan het dalen',
+        insights:  [
+          'Je energieniveau is nog goed — maar proactief ondersteunen voorkomt de dip die veel mensen in hun late 30s voelen.',
+          'Herstel en slaap zijn jouw sterke punten. NR helpt die op niveau te houden naarmate je ouder wordt.',
+          'Je bent in de ideale positie om nu te beginnen — voordat je de teruggang merkt.'
+        ],
+        ctaText:   'Bekijk GenAge NR — jouw cellulaire upgrade'
+      },
+      B: {
+        badge:     'badge-amber',
+        badgeText: '⚠ Aandacht Nodig',
+        headline:  'Je cellen geven signalen — het is tijd om te luisteren',
+        body:      'Je voelt het hier en daar al: de energiedip in de middag, herstel dat iets langer duurt, die concentratie die vroeger beter was. Dit zijn geen tekenen van een slechte leefstijl — dit zijn de klassieke symptomen van dalende NAD+-niveaus. Je bent nu op het punt waarop ingrijpen het meeste verschil maakt.',
+        barWidth:  '45%',
+        barClass:  'amber',
+        barNote:   'Jouw geschatte NAD+-niveau: merkbaar gedaald',
+        insights:  [
+          'De energiedip die je ervaart is een directe weerspiegeling van verminderde cellulaire energieproductie.',
+          'Langzamer herstel? Je mitochondriën functioneren minder efficiënt — NR ondersteunt ze direct.',
+          'Nu ingrijpen is het slimste moment: voordat de signalen klachten worden.'
+        ],
+        ctaText:   'Start vandaag met GenAge NR'
+      },
+      C: {
+        badge:     'badge-red',
+        badgeText: '↓ Tijd Om In Te Grijpen',
+        headline:  'Jouw NAD+-niveaus vragen om directe aandacht',
+        body:      'De signalen zijn duidelijk: vermoeidheid, moeizaam herstel, minder focus en energie die niet meer vanzelf terugkomt. Dit zijn geen toevalligheden — dit is wat er gebeurt als NAD+-niveaus langdurig laag blijven. Het goede nieuws: je cellen reageren snel op NR-suppletie. Veel mensen merken binnen 4–6 weken verschil in energie en herstel.',
+        barWidth:  '22%',
+        barClass:  'red',
+        barNote:   'Jouw geschatte NAD+-niveau: significant verlaagd',
+        insights:  [
+          'Chronische vermoeidheid en herstelklachten zijn de meest voorkomende tekenen van lage NAD+-niveaus.',
+          'Je cellen produceren minder energie dan ze zouden moeten — NR vult de grondstof aan die ze nodig hebben.',
+          'Mensen met vergelijkbare scores melden duidelijke verbetering in energie en focus na 4–6 weken NR.'
+        ],
+        ctaText:   'Begin nu met GenAge NR →'
+      }
+    };
+
+    function showResults() {
+      const email = document.getElementById('email-input').value.trim();
+      const name  = document.getElementById('name-input').value.trim() || 'jij';
+
+      // Basic email validation
+      if (!email || !email.includes('@')) {
+        document.getElementById('email-input').style.borderColor = '#DC2626';
+        document.getElementById('email-input').focus();
+        return;
+      }
+
+      const profile = profiles[getProfile()];
+      const card    = document.getElementById('result-card');
+
+      card.innerHTML = `
+        <span class="result-badge ${profile.badge}">${profile.badgeText}</span>
+        <h2 class="result-headline">${profile.headline}</h2>
+        <p class="result-body">${profile.body}</p>
+
+        <div class="nad-meter">
+          <div class="nad-meter-label">Geschat NAD+-niveau</div>
+          <div class="nad-bar-track">
+            <div class="nad-bar-fill ${profile.barClass}" id="nad-bar" style="width: 0%"></div>
+          </div>
+          <p class="nad-meter-note">${profile.barNote}</p>
+        </div>
+
+        <div class="result-insights">
+          ${profile.insights.map(ins => `
+            <div class="insight-item">
+              <svg class="insight-icon" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="#3B76D6" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+              <span>${ins}</span>
+            </div>
+          `).join('')}
+        </div>
+
+        <hr class="result-divider" />
+
+        <p class="result-cta-label">Jouw volgende stap</p>
+        <a href="https://www.gen-age.nl/products/nicotinamide-riboside" class="btn-cta">
+          ${profile.ctaText}
+          <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/>
+          </svg>
+        </a>
+
+        <div class="guarantee-note">
+          <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/>
+          </svg>
+          Onafhankelijk getest &nbsp;·&nbsp; Wetenschappelijk onderbouwd &nbsp;·&nbsp; Made in NL
+        </div>
+      `;
+
+      showSection('section-results');
+
+      // Animate NAD bar after render
+      setTimeout(() => {
+        const bar = document.getElementById('nad-bar');
+        if (bar) bar.style.width = profile.barWidth;
+      }, 200);
+    }
+  </script>
+
+</body>
+</html>
